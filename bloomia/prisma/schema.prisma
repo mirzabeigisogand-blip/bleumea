@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- اشعار و ترانه‌ها ----------
+model Poem {
+  id          String   @id @default(cuid())
+  title       String
+  author      String
+  // نوع: "poem" (شعر) | "lyric" (ترانه)
+  type        String   @default("poem")
+  // زبان اصلی
+  language    String   @default("en")
+  // متن اصلی (خطوط با \n جدا میشن)
+  originalLines String
+  // ترجمه فارسی
+  translation String?
+  // منبع: lrclib, lyrics.ovh, wikisource, genius
+  source      String
+  // لینک منبع (اختیاری)
+  sourceUrl   String?
+  // آلبوم (برای ترانه‌ها)
+  album       String?
+  // مدت زمان به ثانیه (برای ترانه‌ها)
+  duration    Int?
+  // دسته‌بندی موضوعی
+  category    String?
+  // آیا به عنوان مورد علاقه علامت شده
+  favorite    Boolean  @default(false)
+  // آیا کاربر دیده اش
+  viewed      Boolean  @default(false)
+  // هش یکتا برای جلوگیری از تکرار
+  uid         String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([language])
+  @@index([type])
+  @@index([category])
+  @@index([favorite])
+  @@index([createdAt])
+}
+
+// ---------- لاگ اجرای خودکار ----------
+model FetchLog {
+  id          String   @id @default(cuid())
+  // زمان اجرا
+  runAt       DateTime @default(now())
+  // تعداد پیدا شده
+  found       Int      @default(0)
+  // تعداد جدید (نه تکراری)
+  newItems    Int      @default(0)
+  // منبع
+  source      String
+  // موفقیت
+  success     Boolean  @default(true)
+  // پیام خطا (اگه بود)
+  error       String?
+}

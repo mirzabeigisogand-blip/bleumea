@@ -1,0 +1,41 @@
+{
+  "name": "بلومیا - کتابخانه شعر و ترانه",
+  "short_name": "بلومیا",
+  "description": "کتابخانه شعر و ترانه جهانی با ترجمه فارسی شاعرانه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf2f8",
+  "theme_color": "#e11d48",
+  "categories": ["music", "books", "education"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "جستجوی شعر",
+      "short_name": "جستجو",
+      "url": "/?tab=search",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "کتابخانه",
+      "short_name": "کتابخانه",
+      "url": "/?tab=library",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
